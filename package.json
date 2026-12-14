@@ -1,0 +1,12 @@
+{
+  "name": "lokaeyte-fullstack-vercel",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LOKAEYTE full-stack website starter for Vercel and Supabase",
+  "scripts": {
+    "dev": "vercel dev"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

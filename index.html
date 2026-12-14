@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<title>LOKAEYTE — Discover what's emerging</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta name="description" content="LOKAEYTE — Lagos-first discovery, marketplace, experiences and opportunities.">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script>window.lucide=window.lucide||{createIcons:function(){}};</script>
+<style>
+:root{--ink:#111111;--muted:#666666;--gold:#d4ad42;--gold2:#f0d98f;--line:#e8e5dc}
+*{box-sizing:border-box}body{font-family:'DM Sans',sans-serif;color:var(--ink);background:#fff}
+h1,h2,h3,.brand{font-family:Manrope,sans-serif}
+.brand{letter-spacing:-.09em;font-weight:800;font-size:25px}
+.brand .dot{color:#c9a33e}
+.container{max-width:1200px;margin:auto;padding-left:26px;padding-right:26px}
+.topbar{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:rgba(255,255,255,.94);backdrop-filter:blur(16px);z-index:30}
+.navlink{font-size:14px;font-weight:600;color:#555;padding:12px 15px;border-radius:999px;transition:.2s}
+.navlink.active,.navlink:hover{background:#f5edda;color:#111111}
+.btn{border-radius:999px;padding:13px 20px;font-weight:700;font-size:14px;transition:.2s;display:inline-flex;align-items:center;gap:9px}
+.btn-dark{background:#151515;color:white}.btn-dark:hover{background:#333;transform:translateY(-1px)}
+.btn-light{border:1px solid #d9d6ce;background:white}.btn-light:hover{border-color:var(--gold);background:#fffaf0}
+.hero{position:relative;overflow:hidden;border-radius:28px;background:linear-gradient(112deg,#ffffff 0%,#fffdf5 62%,#ffffff 100%);min-height:490px;display:grid;grid-template-columns:1fr 1fr;align-items:center;margin:30px auto 66px}
+.hero:before{content:"";position:absolute;width:500px;height:500px;border-radius:50%;right:2%;top:-22%;background:radial-gradient(circle,rgba(212,173,66,.22),rgba(240,217,143,.12) 48%,transparent 72%);filter:blur(5px)}
+.hero-copy{position:relative;z-index:2;padding:58px 0 58px 60px}
+.hero h1{font-size:clamp(42px,5vw,68px);line-height:1.02;letter-spacing:-.065em;font-weight:800;max-width:570px}
+.hero p{font-size:18px;color:#666;line-height:1.65;max-width:490px;margin:22px 0 28px}
+.hero-image{height:430px;margin:28px 28px 28px 0;border-radius:22px;overflow:hidden;position:relative;box-shadow:0 22px 55px rgba(17,17,17,.15),0 0 42px rgba(212,173,66,.16)}
+.hero-image img{width:100%;height:100%;object-fit:cover}
+.image-label{position:absolute;left:18px;bottom:18px;background:rgba(255,255,255,.93);padding:11px 15px;border-radius:13px;font-size:12px;font-weight:700;backdrop-filter:blur(10px)}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#8a7132}
+.section{margin:0 auto 72px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:22px}
+.section-head h2{font-size:27px;letter-spacing:-.045em;font-weight:800}
+.section-head p{color:var(--muted);margin-top:6px}
+.text-link{font-weight:700;font-size:14px;border-bottom:2px solid var(--gold);padding-bottom:5px;white-space:nowrap}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.card{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff;transition:.25s;position:relative}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(17,17,17,.09),0 0 22px rgba(212,173,66,.10)}
+.card-photo{height:215px;position:relative;overflow:hidden;background:#f3f1eb}
+.card-photo img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .card-photo img{transform:scale(1.04)}
+.card-body{padding:17px 18px 19px}
+.badge{position:absolute;top:14px;left:14px;background:rgba(255,255,255,.93);border-radius:999px;padding:7px 10px;font-size:10px;font-weight:800;letter-spacing:.02em}
+.heart{position:absolute;top:12px;right:12px;border:0;background:rgba(255,255,255,.94);width:35px;height:35px;border-radius:50%;display:grid;place-items:center;cursor:pointer}
+.heart.saved{color:#b28c2d}
+.card h3{font-size:17px;font-weight:800;line-height:1.3;letter-spacing:-.025em}
+.meta{font-size:12px;color:#777;margin-top:8px}
+.featured{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:stretch}
+.featured .card-photo{height:300px}
+.featured-side{display:grid;gap:18px}
+.featured-side .card{display:grid;grid-template-columns:42% 58%}
+.featured-side .card-photo{height:100%;min-height:140px}
+.featured-side .card-body{align-self:center}
+.event-list{border-top:1px solid var(--line)}
+.event{display:grid;grid-template-columns:70px 1fr auto;gap:18px;align-items:center;padding:19px 12px;border-bottom:1px solid var(--line)}
+.event-date{font-weight:800;font-size:23px;line-height:1;text-align:center}
+.event-date span{display:block;font-size:11px;color:#777;margin-top:5px}
+.event h3{font-weight:800;font-size:16px}.event p{font-size:13px;color:#777;margin-top:5px}
+.pill{border:1px solid var(--line);padding:7px 11px;border-radius:99px;font-size:11px;font-weight:700;white-space:nowrap}
+.product-card .card-photo{height:230px}
+.price{font-weight:800;font-size:17px;margin-top:11px}
+.opportunity{display:flex;justify-content:space-between;align-items:center;padding:19px 4px;border-bottom:1px solid var(--line);gap:15px}
+.opportunity h3{font-size:16px;font-weight:800;margin:4px 0}
+.video-card{height:340px;border-radius:20px;overflow:hidden;position:relative;background:#222}
+.video-card img{width:100%;height:100%;object-fit:cover;opacity:.82}
+.play{position:absolute;inset:0;margin:auto;width:62px;height:62px;border-radius:50%;background:white;display:grid;place-items:center}
+footer{background:#faf9f6;border-top:1px solid var(--line);padding:55px 0 35px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:30px}
+.footer-grid h4{font-weight:800;margin-bottom:14px}.footer-grid a{display:block;color:#777;font-size:14px;margin:10px 0}
+.page{display:none}.page.active{display:block}
+.searchbox{border:1px solid var(--line);border-radius:999px;padding:12px 17px;display:flex;gap:9px;align-items:center;min-width:240px}
+.searchbox input{outline:none;width:100%;font-size:13px}
+.filter{border:1px solid var(--line);border-radius:99px;padding:9px 14px;font-size:12px;font-weight:700}
+.filter.active{background:#171717;color:white;border-color:#171717}
+.modal-backdrop{position:fixed;inset:0;background:rgba(10,10,10,.45);z-index:60;display:none;align-items:center;justify-content:center;padding:20px}
+.modal-backdrop.show{display:flex}
+.modal{background:white;border-radius:22px;max-width:520px;width:100%;padding:28px;position:relative;box-shadow:0 25px 70px #0003}
+.mobile-bottom{display:none}
+@media(max-width:850px){.container{padding-left:18px;padding-right:18px}.desktop-nav{display:none}.hero{grid-template-columns:1fr;margin-top:16px;min-height:auto}.hero-copy{padding:38px 28px 20px}.hero-image{height:290px;margin:0 18px 18px}.hero h1{font-size:47px}.grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}.featured{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr 1fr}.mobile-bottom{display:flex;position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.96);backdrop-filter:blur(15px);border-top:1px solid var(--line);z-index:40;justify-content:space-around;padding:9px 5px calc(9px + env(safe-area-inset-bottom))}.mobile-bottom button{display:grid;gap:3px;justify-items:center;font-size:10px;color:#777}.mobile-bottom button.active{color:#9a7727}.section{margin-bottom:52px}}
+@media(max-width:560px){.section-head{align-items:start;flex-direction:column}.section-head h2{font-size:24px}.grid-3{grid-template-columns:1fr}.grid-4{gap:12px}.card-photo{height:175px}.product-card .card-photo{height:170px}.card-body{padding:13px}.card h3{font-size:15px}.hero h1{font-size:43px}.hero p{font-size:16px}.event{grid-template-columns:52px 1fr;gap:12px}.event .pill{grid-column:2;justify-self:start}.event-date{font-size:20px}.footer-grid{grid-template-columns:1fr 1fr}.searchbox{min-width:0;width:100%}.featured-side .card{grid-template-columns:40% 60%}}
+
+/* LOKAEYTE visual refinement — strict white / black / warm gold palette */
+:root{color-scheme:light}
+body{background:#fff;color:#111}
+.topbar{border-bottom:1px solid #e7e2d5;box-shadow:0 4px 22px rgba(17,17,17,.025)}
+.brand .dot{color:#c69a27}
+.navlink.active,.navlink:hover{background:#f4ecd8;color:#111}
+.btn-dark{background:#111;color:#fff;border:1px solid #111}
+.btn-dark:hover{background:#292929;box-shadow:0 8px 20px rgba(17,17,17,.14)}
+.btn-light{border:1px solid #d8c99f;background:#fff;color:#171717}
+.btn-light:hover{border-color:#c69a27;background:#fffaf0}
+.eyebrow{color:#9b7722}
+.badge{background:#f4e8c5;color:#171717;border:1px solid rgba(198,154,39,.22)}
+.heart.saved{color:#b58a1f;background:#fff4d7}
+.text-link{border-color:#c69a27}
+.filter.active{background:#111;border-color:#111}
+.pill{border-color:#d9c99b;background:#fffdf7}
+.event-date{color:#111}
+.card{border-color:#e8e4da}
+.card:hover{border-color:#dfd1aa}
+.searchbox:focus-within{border-color:#c69a27;box-shadow:0 0 0 3px rgba(212,173,66,.13)}
+.searchbox input{color:#111}
+footer{background:#faf9f5;border-color:#e8e4da}
+.mobile-bottom{border-color:#e8e4da}
+.mobile-bottom button.active{color:#9b7722}
+::selection{background:#ead69d;color:#111}
+
+</style>
+</head>
+<body>
+<header class="topbar container">
+  <button aria-label="Open menu" onclick="openModal('menuModal')" class="p-2"><i data-lucide="menu"></i></button>
+  <button class="brand" onclick="go('home')">LOK<span class="dot">A</span>EYTE</button>
+  <nav class="desktop-nav flex items-center">
+    <button class="navlink active" data-page="home" onclick="go('home')">Discover</button>
+    <button class="navlink" data-page="explore" onclick="go('explore')">Explore</button>
+    <button class="navlink" data-page="shop" onclick="go('shop')">Shop</button>
+    <button class="navlink" data-page="radar" onclick="go('radar')">Radar</button>
+    <button class="navlink" data-page="more" onclick="go('more')">More</button>
+  </nav>
+  <div class="flex items-center gap-3">
+    <button aria-label="Search" onclick="go('explore');document.getElementById('globalSearch')?.focus()" class="p-2"><i data-lucide="search"></i></button>
+    <button aria-label="Saved items" onclick="openModal('savedModal')" class="p-2 relative"><i data-lucide="heart"></i><span id="savedCount" class="absolute -top-1 -right-1 text-[9px] bg-[#f1dfad] rounded-full px-1">0</span></button>
+    <button aria-label="Shopping bag" onclick="openModal('cartModal')" class="p-2 relative"><i data-lucide="shopping-bag"></i><span id="cartCount" class="absolute -top-1 -right-1 text-[9px] bg-[#f1dfad] rounded-full px-1">0</span></button>
+  </div>
+</header>
+
+<main class="container">
+<section id="home" class="page active">
+  <div class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow mb-4">Lagos · Culture · Commerce · Community</div>
+      <h1>Discover<br>what’s emerging.</h1>
+      <p>Explore interesting brands, hidden gems, products, people, experiences and opportunities around you.</p>
+      <div class="flex flex-wrap gap-3"><button class="btn btn-dark" onclick="go('explore')">Explore Lagos <i data-lucide="arrow-up-right" size="17"></i></button><button class="btn btn-light" onclick="go('radar')">Discover emerging brands</button></div>
+    </div>
+    <div class="hero-image">
+      <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1200&q=88" alt="Contemporary Lagos fashion and street style">
+      <div class="image-label">A closer look at the city’s creative pulse ↗</div>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="grid-4">
+      <button class="card p-5 text-left" onclick="go('explore')"><span class="eyebrow">01 / Discover</span><h3 class="text-xl mt-3">Find something new</h3><p class="meta">Brands, places and people</p></button>
+      <button class="card p-5 text-left" onclick="go('people')"><span class="eyebrow">02 / Connect</span><h3 class="text-xl mt-3">Meet the people</h3><p class="meta">Founders, makers and creatives</p></button>
+      <button class="card p-5 text-left" onclick="go('experiences')"><span class="eyebrow">03 / Experience</span><h3 class="text-xl mt-3">Go somewhere</h3><p class="meta">Events and things to do</p></button>
+      <button class="card p-5 text-left" onclick="go('shop')"><span class="eyebrow">04 / Shop</span><h3 class="text-xl mt-3">Buy independent</h3><p class="meta">Products from local sellers</p></button>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><div class="eyebrow">The city, in the know</div><h2>Trending discoveries</h2><p>Fresh from the Radar desk.</p></div><button class="text-link" onclick="go('radar')">See all discoveries ↗</button></div>
+    <div class="grid-3">
+      <article class="card"><div class="card-photo"><img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=900&q=85" alt="Small specialty coffee shop"><span class="badge">Just Opened</span><button class="heart" onclick="toggleSave(this,'Slow Bar Yaba')"><i data-lucide="heart"></i></button></div><div class="card-body"><h3>A twelve-seat coffee counter has landed in Yaba</h3><div class="meta">Slow Bar Yaba · Yaba</div></div></article>
+      <article class="card"><div class="card-photo"><img src="https://images.unsplash.com/photo-1583391733956-6c78276477e8?auto=format&fit=crop&w=900&q=85" alt="Indigo dyed textile"><span class="badge">Emerging Brand</span><button class="heart" onclick="toggleSave(this,'Adire Room')"><i data-lucide="heart"></i></button></div><div class="card-body"><h3>The indigo label cutting adire into everyday shapes</h3><div class="meta">Adire Room · Surulere</div></div></article>
+      <article class="card"><div class="card-photo"><img src="https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=900&q=85" alt="Creative design studio"><span class="badge">Worth Watching</span><button class="heart" onclick="toggleSave(this,'Studio Oju')"><i data-lucide="heart"></i></button></div><div class="card-body"><h3>A new creative studio is building a different visual language</h3><div class="meta">Studio Oju · Victoria Island</div></div></article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><div class="eyebrow">Independent and intentional</div><h2>Featured emerging brands</h2><p>Independent labels and small businesses worth knowing.</p></div><button class="text-link" onclick="go('explore')">Explore all ↗</button></div>
+    <div class="featured">
+      <article class="card"><div class="card-photo"><img src="https://images.unsplash.com/photo-1551232864-3f0890e580d9?auto=format&fit=crop&w=1200&q=85" alt="African fashion editorial"><span class="badge">Emerging Brand</span><button class="heart" onclick="toggleSave(this,'Adire Room')"><i data-lucide="heart"></i></button></div><div class="card-body"><h3>Adire Room</h3><div class="meta">Fashion & Style · Surulere · ₦₦₦</div></div></article>
+      <div class="featured-side">
+        <article class="card"><div class="card-photo"><img src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=700&q=85" alt="Natural skincare products"></div><div class="card-body"><span class="eyebrow">Beauty & Wellness</span><h3 class="mt-2">Balm & Bloom</h3><div class="meta">Ikoyi · ₦₦₦</div></div></article>
+        <article class="card"><div class="card-photo"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=85" alt="Minimal product design"></div><div class="card-body"><span class="eyebrow">Trending</span><h3 class="mt-2">Ankara Thread Co.</h3><div class="meta">Fashion & Style · Ikeja</div></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><div class="eyebrow">Make a plan</div><h2>What’s happening around Lagos</h2></div><button class="text-link" onclick="go('experiences')">All experiences ↗</button></div>
+    <div class="event-list">
+      <div class="event"><div class="event-date">12<span>Dec</span></div><div><h3>Lagos Food Week</h3><p>Landmark Beach, Victoria Island · 12:00–22:00</p></div><span class="pill">₦5,000</span></div>
+      <div class="event"><div class="event-date">16<span>Dec</span></div><div><h3>Friday Maker Night</h3><p>Circuit Lagos, Yaba · 18:00–21:00</p></div><span class="pill">Free</span></div>
+      <div class="event"><div class="event-date">19<span>Dec</span></div><div><h3>Adire Pop-up Market</h3><p>Adire Room courtyard, Surulere · 11:00–19:00</p></div><span class="pill">Free</span></div>
+      <div class="event"><div class="event-date">22<span>Dec</span></div><div><h3>Indie Game Playtest</h3><p>Pixel Ground, Ikeja · 14:00–18:00</p></div><span class="pill">Free</span></div>
+    </div>
+    <p class="text-xs text-gray-400 mt-3">Event listings shown here are illustrative sample content from the design prototype.</p>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><div class="eyebrow">Places with a point of view</div><h2>New and interesting places</h2></div><button class="text-link" onclick="go('explore')">More places ↗</button></div>
+    <div class="grid-4">
+      <article class="card"><div class="card-photo"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=85" alt="Restaurant interior"><span class="badge">Just Opened</span></div><div class="card-body"><h3>The Rooftop Library</h3><div class="meta">Places & Hangouts · Lekki</div></div></article>
+      <article class="card"><div class="card-photo"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=85" alt="Coffee being prepared"><span class="badge">Just Opened</span></div><div class="card-body"><h3>Slow Bar Yaba</h3><div class="meta">Food & Drink · Yaba</div></div></article>
+      <article class="card"><div class="card-photo"><img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=800&q=85" alt="Live music event"><span class="badge">New Discovery</span></div><div class="card-body"><h3>Slow Sundays Studio</h3><div class="meta">Lifestyle · Lekki</div></div></article>
+      <article class="card"><div class="card-photo"><img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=85" alt="Local dining experience"><span class="badge">Hidden Gem</span></div><div class="card-body"><h3>Mama Nkechi’s Table</h3><div class="meta">Food & Drink · Lekki</div></div></article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><div class="eyebrow">The humans behind the work</div><h2>Meet the people behind the brands</h2><p>Founders, makers and managers, in their own words.</p></div><button class="text-link" onclick="go('people')">All stories ↗</button></div>
+    <div class="grid-4">
+      <article class="card"><div class="card-photo"><img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=700&q=85" alt="Portrait of a creative founder"></div><div class="card-body"><h3>Ifeoluwa Adeyemi</h3><div class="meta">Founder and lead dyer, Adire Room</div></div></article>
+      <article class="card"><div class="card-photo"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=700&q=85" alt="Portrait of a coffee founder"></div><div class="card-body"><h3>Tunde Bello</h3><div class="meta">Head roaster, Slow Bar Yaba</div></div></article>
+      <article class="card"><div class="card-photo"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=700&q=85" alt="Portrait of a creative professional"></div><div class="card-body"><h3>Zainab Okafor</h3><div class="meta">Operations manager, Circuit Lagos</div></div></article>
+      <article class="card"><div class="card-photo"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=700&q=85" alt="Portrait of a photographer"></div><div class="card-body"><h3>Kunle Ade</h3><div class="meta">Photographer and co-founder, Studio Oju</div></div></article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><div class="eyebrow">Independent finds</div><h2>From the marketplace</h2><p>A short, curated shelf from independent sellers.</p></div><button class="text-link" onclick="go('shop')">Shop the collection ↗</button></div>
+    <div class="grid-4">
+      <article class="card product-card"><div class="card-photo"><img src="https://images.unsplash.com/photo-1551232864-3f0890e580d9?auto=format&fit=crop&w=800&q=85" alt="Indigo overshirt"><button class="heart" onclick="toggleSave(this,'Hand-dyed indigo overshirt')"><i data-lucide="heart"></i></button></div><div class="card-body"><h3>Hand-dyed indigo overshirt</h3><div class="meta">Adire Room</div><div class="price">₦38,500</div><button class="btn btn-light mt-3 w-full justify-center" onclick="addCart('Hand-dyed indigo overshirt',38500)">Add to bag</button></div></article>
+      <article class="card product-card"><div class="card-photo"><img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=800&q=85" alt="Coffee beans"><button class="heart" onclick="toggleSave(this,'Single-origin coffee, 250g')"><i data-lucide="heart"></i></button></div><div class="card-body"><h3>Single-origin coffee, 250g</h3><div class="meta">Slow Bar Yaba</div><div class="price">₦5,500</div><button class="btn btn-light mt-3 w-full justify-center" onclick="addCart('Single-origin coffee, 250g',5500)">Add to bag</button></div></article>
+      <article class="card product-card"><div class="card-photo"><img src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=800&q=85" alt="Shea candle and skincare"><button class="heart" onclick="toggleSave(this,'Hand-poured shea candle')"><i data-lucide="heart"></i></button></div><div class="card-body"><h3>Hand-poured shea candle</h3><div class="meta">Balm & Bloom</div><div class="price">₦7,200</div><button class="btn btn-light mt-3 w-full justify-center" onclick="addCart('Hand-poured shea candle',7200)">Add to bag</button></div></article>
+      <article class="card product-card"><div class="card-photo"><img src="https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=85" alt="Everyday tote bag"><button class="heart" onclick="toggleSave(this,'Ankara everyday tote')"><i data-lucide="heart"></i></button></div><div class="card-body"><h3>Ankara everyday tote</h3><div class="meta">Ankara Thread Co.</div><div class="price">₦12,000</div><button class="btn btn-light mt-3 w-full justify-center" onclick="addCart('Ankara everyday tote',12000)">Add to bag</button></div></article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><div class="eyebrow">Open doors</div><h2>Opportunities worth exploring</h2><p>Support, funding and partnerships. Never guaranteed — always read the terms.</p></div><button class="text-link" onclick="go('opportunities')">All opportunities ↗</button></div>
+    <div class="event-list">
+      <div class="opportunity"><div><div class="eyebrow">Sponsorship</div><h3>Product sponsorship for local creators</h3><div class="meta">Sample Brand Partner · Deadline Sun, 10 Jan</div></div><button class="btn btn-light" onclick="showInfo('Product sponsorship for local creators','An illustrative opportunity listing. Confirm eligibility and terms directly with the organiser.')">View ↗</button></div>
+      <div class="opportunity"><div><div class="eyebrow">Grant</div><h3>Community project micro-grant</h3><div class="meta">Sample Community Fund · Deadline Fri, 22 Jan</div></div><button class="btn btn-light" onclick="showInfo('Community project micro-grant','An illustrative opportunity listing. Confirm eligibility and terms directly with the organiser.')">View ↗</button></div>
+      <div class="opportunity"><div><div class="eyebrow">Mentorship</div><h3>Six-month founder mentorship</h3><div class="meta">Sample Founders Network · Deadline Fri, 1 Jan</div></div><button class="btn btn-light" onclick="showInfo('Six-month founder mentorship','An illustrative opportunity listing. Confirm eligibility and terms directly with the organiser.')">View ↗</button></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><div class="eyebrow">Original stories</div><h2>LOKAEYTE Originals</h2></div><button class="text-link" onclick="go('originals')">Watch more ↗</button></div>
+    <div class="video-card"><img src="https://images.unsplash.com/photo-1583391733956-6c78276477e8?auto=format&fit=crop&w=1500&q=85" alt="Indigo dye artisan at work"><button class="play" onclick="showInfo('Dyeing indigo for a living','A morning at the dye pots with Ifeoluwa Adeyemi. Video playback can be connected when the original film is available.')"><i data-lucide="play" fill="currentColor"></i></button><div class="absolute bottom-5 left-6 text-white"><div class="text-xs uppercase tracking-widest font-bold">Meet the Founder</div><h3 class="text-2xl font-extrabold mt-1">Dyeing indigo for a living</h3><p class="text-sm opacity-90">A morning at the dye pots with Ifeoluwa Adeyemi.</p></div></div>
+  </section>
+</section>
+
+<section id="explore" class="page py-12">
+  <div class="eyebrow">Explore Lagos</div><h1 class="text-4xl md:text-5xl font-extrabold tracking-tight mt-3">Find your next favourite.</h1><p class="text-gray-500 mt-3 mb-8">Independent businesses, places and experiences worth discovering.</p>
+  <div class="flex flex-wrap gap-3 mb-7"><label class="searchbox flex-1"><i data-lucide="search" size="18"></i><input id="globalSearch" placeholder="Search brands, places, categories..." oninput="filterExplore()"></label><select class="filter" id="categoryFilter" onchange="filterExplore()"><option value="">All categories</option><option>Fashion & Style</option><option>Food & Drink</option><option>Beauty & Wellness</option><option>Creative Services</option><option>Tech & Innovation</option></select></div>
+  <div class="flex flex-wrap gap-2 mb-7"><button class="filter active" onclick="setExploreFilter(this,'')">All</button><button class="filter" onclick="setExploreFilter(this,'Surulere')">Surulere</button><button class="filter" onclick="setExploreFilter(this,'Yaba')">Yaba</button><button class="filter" onclick="setExploreFilter(this,'Lekki')">Lekki</button><button class="filter" onclick="setExploreFilter(this,'Ikeja')">Ikeja</button><button class="filter" onclick="setExploreFilter(this,'Ikoyi')">Ikoyi</button></div>
+  <div id="exploreGrid" class="grid-3"></div>
+</section>
+
+<section id="shop" class="page py-12"><div class="eyebrow">The marketplace</div><h1 class="text-4xl md:text-5xl font-extrabold tracking-tight mt-3">Good things, made locally.</h1><p class="text-gray-500 mt-3 mb-8">A curated shelf from independent sellers across Lagos.</p><div class="grid-4" id="shopGrid"></div></section>
+
+<section id="radar" class="page py-12"><div class="eyebrow">Radar desk</div><h1 class="text-4xl md:text-5xl font-extrabold tracking-tight mt-3">What's emerging.</h1><p class="text-gray-500 mt-3 mb-8">Fresh openings, rising brands and ideas worth keeping an eye on.</p><div class="grid-3" id="radarGrid"></div></section>
+
+<section id="experiences" class="page py-12"><div class="eyebrow">Go out and experience</div><h1 class="text-4xl md:text-5xl font-extrabold tracking-tight mt-3">Make a plan.</h1><p class="text-gray-500 mt-3 mb-8">Events and experiences happening around Lagos.</p><div class="event-list">
+<div class="event"><div class="event-date">12<span>Dec</span></div><div><h3>Lagos Food Week</h3><p>Landmark Beach, Victoria Island · 12:00–22:00</p></div><span class="pill">₦5,000</span></div>
+<div class="event"><div class="event-date">16<span>Dec</span></div><div><h3>Friday Maker Night</h3><p>Circuit Lagos, Yaba · 18:00–21:00</p></div><span class="pill">Free</span></div>
+<div class="event"><div class="event-date">19<span>Dec</span></div><div><h3>Adire Pop-up Market</h3><p>Adire Room courtyard, Surulere · 11:00–19:00</p></div><span class="pill">Free</span></div>
+<div class="event"><div class="event-date">22<span>Dec</span></div><div><h3>Indie Game Playtest</h3><p>Pixel Ground, Ikeja · 14:00–18:00</p></div><span class="pill">Free</span></div></div><p class="text-xs text-gray-400 mt-4">Illustrative sample event listings, not confirmed live events.</p></section>
+
+<section id="people" class="page py-12"><div class="eyebrow">People and stories</div><h1 class="text-4xl md:text-5xl font-extrabold tracking-tight mt-3">Meet the people behind the brands.</h1><p class="text-gray-500 mt-3 mb-8">Founders, makers and managers, in their own words.</p><div class="grid-4" id="peopleGrid"></div></section>
+
+<section id="opportunities" class="page py-12"><div class="eyebrow">Support and partnerships</div><h1 class="text-4xl md:text-5xl font-extrabold tracking-tight mt-3">Opportunities worth exploring.</h1><p class="text-gray-500 mt-3 mb-8">Support, funding and partnerships. Never guaranteed — always read the terms.</p><div class="event-list">
+<div class="opportunity"><div><div class="eyebrow">Sponsorship</div><h3>Product sponsorship for local creators</h3><div class="meta">Sample Brand Partner · Deadline Sun, 10 Jan</div></div><button class="btn btn-light" onclick="showInfo('Product sponsorship','Illustrative sample opportunity. Always verify the organiser and terms.')">View ↗</button></div>
+<div class="opportunity"><div><div class="eyebrow">Grant</div><h3>Community project micro-grant</h3><div class="meta">Sample Community Fund · Deadline Fri, 22 Jan</div></div><button class="btn btn-light" onclick="showInfo('Community project micro-grant','Illustrative sample opportunity. Always verify the organiser and terms.')">View ↗</button></div>
+<div class="opportunity"><div><div class="eyebrow">Mentorship</div><h3>Six-month founder mentorship</h3><div class="meta">Sample Founders Network · Deadline Fri, 1 Jan</div></div><button class="btn btn-light" onclick="showInfo('Six-month founder mentorship','Illustrative sample opportunity. Always verify the organiser and terms.')">View ↗</button></div></div></section>
+
+<section id="originals" class="page py-12"><div class="eyebrow">LOKAEYTE Originals</div><h1 class="text-4xl md:text-5xl font-extrabold tracking-tight mt-3">Stories from the city.</h1><div class="video-card mt-8"><img src="https://images.unsplash.com/photo-1583391733956-6c78276477e8?auto=format&fit=crop&w=1500&q=85" alt="Indigo dye artisan"><button class="play" onclick="showInfo('Dyeing indigo for a living','A morning at the dye pots with Ifeoluwa Adeyemi.')"><i data-lucide="play" fill="currentColor"></i></button></div><h2 class="text-2xl font-extrabold mt-6">Dyeing indigo for a living</h2><p class="text-gray-500 mt-2">A morning at the dye pots with Ifeoluwa Adeyemi.</p></section>
+
+<section id="more" class="page py-12"><div class="eyebrow">More from LOKAEYTE</div><h1 class="text-4xl md:text-5xl font-extrabold tracking-tight mt-3">A city of possibilities.</h1><div class="grid-3 mt-8"><button class="card p-6 text-left" onclick="go('people')"><i data-lucide="users"></i><h3 class="text-xl mt-4">People</h3><p class="meta">Stories behind the brands.</p></button><button class="card p-6 text-left" onclick="go('opportunities')"><i data-lucide="sparkles"></i><h3 class="text-xl mt-4">Opportunities</h3><p class="meta">Support, funding and partnerships.</p></button><button class="card p-6 text-left" onclick="showInfo('Submit an idea','The submission form can be connected to your backend when you are ready.')"><i data-lucide="lightbulb"></i><h3 class="text-xl mt-4">Submit an idea</h3><p class="meta">Tell us what we should discover.</p></button><button class="card p-6 text-left" onclick="go('originals')"><i data-lucide="clapperboard"></i><h3 class="text-xl mt-4">Originals</h3><p class="meta">Watch local stories and films.</p></button><button class="card p-6 text-left" onclick="showInfo('Collaborations','For partnerships and collaborations, add your official contact details here.')"><i data-lucide="handshake"></i><h3 class="text-xl mt-4">Collaborations</h3><p class="meta">Build something with LOKAEYTE.</p></button><button class="card p-6 text-left" onclick="showInfo('Studio','LOKAEYTE Studio — creative services and brand storytelling.')"><i data-lucide="camera"></i><h3 class="text-xl mt-4">Studio</h3><p class="meta">Creative services and storytelling.</p></button></div></section>
+</main>
+
+<footer><div class="container footer-grid"><div><button class="brand" onclick="go('home')">LOK<span class="dot">A</span>EYTE</button><p class="text-gray-500 text-sm leading-6 mt-4 max-w-xs">Discover what’s emerging. Lagos first, more cities soon.</p><p class="text-xs text-gray-400 mt-8">© 2026 LOKAEYTE. Discover locally.</p></div><div><h4>Discover</h4><a href="#" onclick="go('explore')">Explore</a><a href="#" onclick="go('radar')">Radar</a><a href="#" onclick="go('people')">People</a><a href="#" onclick="go('originals')">Originals</a></div><div><h4>Do</h4><a href="#" onclick="go('shop')">Marketplace</a><a href="#" onclick="go('experiences')">Experiences</a><a href="#" onclick="showInfo('Collaborations','Contact details can be added here.')">Collaborations</a></div><div><h4>Support</h4><a href="#" onclick="go('opportunities')">Opportunities</a><a href="#" onclick="showInfo('Submit an idea','Submission form coming soon.')">Submit an idea</a><a href="#" onclick="showInfo('Studio','Creative services and storytelling.')">Studio</a></div></div></footer>
+
+<nav class="mobile-bottom"><button class="active" data-page="home" onclick="go('home')"><i data-lucide="house"></i>Home</button><button data-page="explore" onclick="go('explore')"><i data-lucide="search"></i>Explore</button><button data-page="shop" onclick="go('shop')"><i data-lucide="shopping-bag"></i>Shop</button><button data-page="radar" onclick="go('radar')"><i data-lucide="compass"></i>Radar</button><button data-page="more" onclick="go('more')"><i data-lucide="menu"></i>More</button></nav>
+
+<div class="modal-backdrop" id="infoModal" onclick="if(event.target===this)closeModal('infoModal')"><div class="modal"><button class="absolute right-5 top-5" onclick="closeModal('infoModal')"><i data-lucide="x"></i></button><div class="eyebrow">LOKAEYTE</div><h2 id="modalTitle" class="text-2xl font-extrabold mt-3"></h2><p id="modalText" class="text-gray-500 mt-3 leading-6"></p><button class="btn btn-dark mt-6" onclick="closeModal('infoModal')">Got it</button></div></div>
+<div class="modal-backdrop" id="cartModal" onclick="if(event.target===this)closeModal('cartModal')"><div class="modal"><button class="absolute right-5 top-5" onclick="closeModal('cartModal')"><i data-lucide="x"></i></button><div class="eyebrow">Marketplace</div><h2 class="text-2xl font-extrabold mt-3">Your bag</h2><div id="cartItems" class="mt-5"></div><div class="flex justify-between font-extrabold border-t pt-4 mt-4"><span>Total</span><span id="cartTotal">₦0</span></div><p class="text-xs text-gray-400 mt-3">Demo only — checkout and payment are not connected.</p><button class="btn btn-dark mt-5 w-full justify-center" onclick="showInfo('Checkout demo','This prototype does not process payments. Connect a secure checkout provider before launch.')">Continue to checkout</button></div></div>
+<div class="modal-backdrop" id="savedModal" onclick="if(event.target===this)closeModal('savedModal')"><div class="modal"><button class="absolute right-5 top-5" onclick="closeModal('savedModal')"><i data-lucide="x"></i></button><div class="eyebrow">Your collection</div><h2 class="text-2xl font-extrabold mt-3">Saved discoveries</h2><div id="savedItems" class="mt-5 text-gray-500 text-sm">No saved discoveries yet. Tap a heart to save something.</div></div></div>
+<div class="modal-backdrop" id="menuModal" onclick="if(event.target===this)closeModal('menuModal')"><div class="modal"><button class="absolute right-5 top-5" onclick="closeModal('menuModal')"><i data-lucide="x"></i></button><div class="brand">LOK<span class="dot">A</span>EYTE</div><div class="grid grid-cols-2 gap-3 mt-7"><button class="btn btn-light justify-center" onclick="closeModal('menuModal');go('explore')">Explore</button><button class="btn btn-light justify-center" onclick="closeModal('menuModal');go('shop')">Marketplace</button><button class="btn btn-light justify-center" onclick="closeModal('menuModal');go('experiences')">Experiences</button><button class="btn btn-light justify-center" onclick="closeModal('menuModal');go('people')">People</button><button class="btn btn-light justify-center" onclick="closeModal('menuModal');go('opportunities')">Opportunities</button><button class="btn btn-light justify-center" onclick="closeModal('menuModal');go('originals')">Originals</button></div></div></div>
+
+<script>
+let businesses=[
+{name:'Adire Room',cat:'Fashion & Style',area:'Surulere',price:'₦₦₦',img:'https://images.unsplash.com/photo-1551232864-3f0890e580d9?auto=format&fit=crop&w=900&q=85',tag:'Emerging Brand',desc:'Contemporary adire pieces and everyday shapes.'},
+{name:'Balm & Bloom',cat:'Beauty & Wellness',area:'Ikoyi',price:'₦₦₦',img:'https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=900&q=85',tag:'Emerging Brand',desc:'Thoughtful body care and home rituals.'},
+{name:'Ankara Thread Co.',cat:'Fashion & Style',area:'Ikeja',price:'₦₦₦',img:'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=900&q=85',tag:'Trending',desc:'Colourful everyday accessories with an African point of view.'},
+{name:'Circuit Lagos',cat:'Tech & Innovation',area:'Yaba',price:'₦₦',img:'https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=900&q=85',tag:'New Discovery',desc:'A community for builders, makers and curious minds.'},
+{name:'Studio Oju',cat:'Creative Services',area:'Victoria Island',price:'₦₦₦',img:'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=85',tag:'Worth Watching',desc:'Creative direction, photography and visual identity.'},
+{name:'Slow Bar Yaba',cat:'Food & Drink',area:'Yaba',price:'₦₦',img:'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=85',tag:'Just Opened',desc:'Specialty coffee and a small neighbourhood counter.'},
+{name:'The Rooftop Library',cat:'Places & Hangouts',area:'Lekki',price:'₦₦₦',img:'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=85',tag:'Just Opened',desc:'A relaxed rooftop space for books, food and conversation.'},
+{name:'Mama Nkechi’s Table',cat:'Food & Drink',area:'Lekki',price:'₦₦',img:'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=900&q=85',tag:'Hidden Gem',desc:'Comfort food and generous Lagos hospitality.'}
+];
+let products=[['Hand-dyed indigo overshirt','Adire Room',38500,'https://images.unsplash.com/photo-1551232864-3f0890e580d9?auto=format&fit=crop&w=900&q=85'],['Single-origin coffee, 250g','Slow Bar Yaba',5500,'https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=900&q=85'],['Hand-poured shea candle','Balm & Bloom',7200,'https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=900&q=85'],['Ankara everyday tote','Ankara Thread Co.',12000,'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=900&q=85']];
+let people=[['Ifeoluwa Adeyemi','Founder and lead dyer, Adire Room','https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=800&q=85'],['Tunde Bello','Head roaster, Slow Bar Yaba','https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=85'],['Zainab Okafor','Operations manager, Circuit Lagos','https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=85'],['Kunle Ade','Photographer and co-founder, Studio Oju','https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=800&q=85']];
+let saved=[],cart=[],areaFilter='';
+function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});if(id==='explore')renderExplore();if(id==='shop')renderShop();if(id==='radar')renderRadar();if(id==='people')renderPeople();history.replaceState(null,'','#'+id)}
+function openModal(id){document.getElementById(id).classList.add('show');if(id==='cartModal')renderCart();if(id==='savedModal')renderSaved()}
+function closeModal(id){document.getElementById(id).classList.remove('show')}
+function showInfo(title,txt){document.getElementById('modalTitle').textContent=title;document.getElementById('modalText').textContent=txt;openModal('infoModal')}
+function toggleSave(btn,name){if(saved.includes(name)){saved=saved.filter(x=>x!==name);btn.classList.remove('saved')}else{saved.push(name);btn.classList.add('saved')}document.getElementById('savedCount').textContent=saved.length}
+function renderSaved(){document.getElementById('savedItems').innerHTML=saved.length?saved.map(x=>`<div class="py-3 border-b">${x}</div>`).join(''):'No saved discoveries yet. Tap a heart to save something.'}
+function addCart(name,price){cart.push({name,price});document.getElementById('cartCount').textContent=cart.length;showInfo('Added to your bag',name+' has been added to your demo bag.')}
+function renderCart(){document.getElementById('cartItems').innerHTML=cart.length?cart.map((x,i)=>`<div class="flex justify-between py-3 border-b text-sm"><span>${x.name}</span><span>₦${x.price.toLocaleString()}</span></div>`).join(''):'<p class="text-gray-500 text-sm">Your bag is empty.</p>';document.getElementById('cartTotal').textContent='₦'+cart.reduce((a,b)=>a+b.price,0).toLocaleString()}
+function businessCard(b){return `<article class="card"><div class="card-photo"><img src="${b.img}" alt="${b.name}"><span class="badge">${b.tag}</span><button class="heart" onclick="toggleSave(this,'${b.name}')"><i data-lucide="heart"></i></button></div><div class="card-body"><h3>${b.name}</h3><div class="meta">${b.cat} · ${b.area} · ${b.price}</div><p class="text-sm text-gray-500 mt-3">${b.desc}</p></div></article>`}
+function renderExplore(){const q=(document.getElementById('globalSearch')?.value||'').toLowerCase(),cat=document.getElementById('categoryFilter')?.value||'';let list=businesses.filter(b=>(!q||(b.name+b.cat+b.area+b.desc).toLowerCase().includes(q))&&(!cat||b.cat===cat)&&(!areaFilter||b.area===areaFilter));document.getElementById('exploreGrid').innerHTML=list.length?list.map(businessCard).join(''):'<p class="text-gray-500">No matches yet. Try another search.</p>';lucide.createIcons()}
+function filterExplore(){renderExplore()}
+function setExploreFilter(btn,area){areaFilter=area;document.querySelectorAll('#explore .filter').forEach(x=>x.classList.remove('active'));btn.classList.add('active');renderExplore()}
+function renderShop(){document.getElementById('shopGrid').innerHTML=products.map(p=>`<article class="card product-card"><div class="card-photo"><img src="${p[3]}" alt="${p[0]}"><button class="heart" onclick="toggleSave(this,'${p[0]}')"><i data-lucide="heart"></i></button></div><div class="card-body"><h3>${p[0]}</h3><div class="meta">${p[1]}</div><div class="price">₦${p[2].toLocaleString()}</div><button class="btn btn-light mt-3 w-full justify-center" onclick="addCart('${p[0]}',${p[2]})">Add to bag</button></div></article>`).join('');lucide.createIcons()}
+function renderRadar(){document.getElementById('radarGrid').innerHTML=businesses.slice(0,6).map(businessCard).join('');lucide.createIcons()}
+function renderPeople(){document.getElementById('peopleGrid').innerHTML=people.map(p=>`<article class="card"><div class="card-photo"><img src="${p[2]}" alt="${p[0]}"></div><div class="card-body"><h3>${p[0]}</h3><div class="meta">${p[1]}</div></div></article>`).join('');lucide.createIcons()}
+lucide.createIcons();if(location.hash){let id=location.hash.slice(1);if(document.getElementById(id))go(id)}
+
+async function syncLOKAEYTEContent(){
+  try{
+    const response=await fetch('/api/content',{headers:{'Accept':'application/json'}});
+    if(!response.ok) return;
+    const data=await response.json();
+    if(Array.isArray(data.businesses)&&data.businesses.length){
+      businesses=data.businesses.map(b=>({
+        name:b.name,cat:b.category||b.cat||'Other',area:b.area||'Lagos',
+        price:b.price_level||b.price||'₦₦',img:b.image_url||b.img||'',
+        tag:b.tag||'Featured',desc:b.description||b.desc||''
+      }));
+    }
+    if(Array.isArray(data.products)&&data.products.length){
+      products=data.products.map(p=>[
+        p.name,p.business_name||p.business||'',Number(p.price||0),
+        p.image_url||''
+      ]);
+    }
+    if(Array.isArray(data.people)&&data.people.length){
+      people=data.people.map(p=>[
+        p.name,p.role||'',p.image_url||''
+      ]);
+    }
+    if(document.getElementById('explore').classList.contains('active')) renderExplore();
+    if(document.getElementById('shop').classList.contains('active')) renderShop();
+    if(document.getElementById('radar').classList.contains('active')) renderRadar();
+    if(document.getElementById('people').classList.contains('active')) renderPeople();
+  }catch(error){console.warn('LOKAEYTE content API unavailable; showing demo content.',error);}
+}
+syncLOKAEYTEContent();
+
+</script>
+</body></html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LOKAEYTE Admin</title><link rel="icon" href="/favicon.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6f2;color:#171717;font:15px/1.5 Arial,sans-serif}
+header{background:#111;color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center}
+.brand{font-size:23px;font-weight:900;letter-spacing:-2px}.brand span{color:#d4ad42}
+main{max-width:1100px;margin:32px auto;padding:0 20px}.panel{background:white;border:1px solid #e8e3d7;border-radius:16px;padding:22px;margin-bottom:18px}
+h1{font-size:30px;margin:0 0 5px}h2{font-size:18px;margin:0 0 14px}
+label{display:block;font-size:12px;font-weight:700;margin:12px 0 5px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #ddd8cd;border-radius:9px;font:inherit;background:white}
+textarea{min-height:220px;font-family:ui-monospace,monospace;font-size:13px}
+button,.btn{border:0;border-radius:999px;background:#111;color:white;padding:11px 17px;font-weight:700;cursor:pointer}
+button.secondary{background:white;color:#111;border:1px solid #d9d2c2}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+#status{padding:10px;border-radius:8px;background:#f5f0e4;margin-top:12px;white-space:pre-wrap}
+small{color:#666}.records{display:grid;gap:8px;margin-top:14px}.record{display:flex;justify-content:space-between;gap:12px;align-items:center;border:1px solid #eee9df;padding:10px;border-radius:9px}
+.record button{padding:7px 12px;font-size:12px}.danger{background:#9c2525}
+@media(max-width:650px){.row{grid-template-columns:1fr}.record{align-items:flex-start;flex-direction:column}}
+</style></head><body>
+<header><div class="brand">LOK<span>A</span>EYTE <small style="color:#ddd;font-weight:400;letter-spacing:0"> / Admin</small></div><a href="/" style="color:white">View website ↗</a></header>
+<main>
+<div class="panel"><h1>Content manager</h1><small>Manage the content displayed on your LOKAEYTE website. Keep your admin key private.</small>
+<label>Admin API key</label><input id="key" type="password" autocomplete="current-password" placeholder="Paste ADMIN_API_KEY">
+<div class="toolbar"><button onclick="connect()">Connect</button><button class="secondary" onclick="forgetKey()">Forget key</button></div><div id="status">Not connected.</div></div>
+<div class="panel"><h2>Manage content</h2><div class="row"><div><label>Content type</label><select id="table" onchange="loadRecords()"><option value="businesses">Businesses</option><option value="products">Products</option><option value="events">Events</option><option value="people">People</option><option value="opportunities">Opportunities</option></select></div><div><label>Record ID (for editing/deleting)</label><input id="recordId" placeholder="Select a record below"></div></div>
+<label>Record data (JSON)</label><textarea id="payload" spellcheck="false" placeholder='{"name":"Example business","category":"Food & Drink","area":"Yaba","description":"...","image_url":"https://..."}'></textarea>
+<div class="toolbar"><button onclick="createRecord()">Create new</button><button onclick="updateRecord()">Update selected</button><button class="danger" onclick="deleteRecord()">Delete selected</button><button class="secondary" onclick="loadRecords()">Refresh list</button></div>
+<div id="records" class="records"></div></div>
+<div class="panel"><h2>Field examples</h2><small>
+Businesses: name, category, area, description, image_url, price_level, tag, website_url, instagram_url, is_published.<br>
+Products: name, business_name, description, price, image_url, is_published.<br>
+Events: name, venue, area, starts_at, description, image_url, ticket_url, price, is_published.<br>
+People: name, role, bio, image_url, is_published.<br>
+Opportunities: name, category, organiser, deadline, description, application_url, is_published.<br><br>
+Use valid JSON. Dates should use ISO format (for example 2027-01-20T18:00:00Z). Images should be public HTTPS URLs.
+</small></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function key(){return $('key').value.trim()}
+function message(s){$('status').textContent=s}
+async function request(url,opts={}){const r=await fetch(url,{...opts,headers:{'Content-Type':'application/json','x-admin-key':key(),...(opts.headers||{})}});const data=await r.json().catch(()=>({}));if(!r.ok)throw new Error(data.error||JSON.stringify(data));return data}
+async function connect(){try{await request('/api/admin?table=businesses');sessionStorage.setItem('lokaeyte_admin_key',key());message('Connected. You can now manage content.');await loadRecords()}catch(e){message(e.message)}}
+function forgetKey(){sessionStorage.removeItem('lokaeyte_admin_key');$('key').value='';message('Key cleared from this browser session.')}
+async function loadRecords(){if(!key())return;try{const rows=await request('/api/admin?table='+$('table').value);$('records').innerHTML='';rows.forEach(row=>{const el=document.createElement('div');el.className='record';const title=document.createElement('span');title.textContent=(row.name||row.title||'Untitled')+' · '+row.id;const b=document.createElement('button');b.className='secondary';b.textContent='Load';b.onclick=()=>{$('recordId').value=row.id;$('payload').value=JSON.stringify(row,null,2)};el.append(title,b);$('records').append(el)});message(rows.length+' records loaded.')}catch(e){message(e.message)}}
+function parsed(){try{return JSON.parse($('payload').value)}catch(e){throw new Error('Invalid JSON: '+e.message)}}
+async function createRecord(){try{const data=await request('/api/admin?table='+$('table').value,{method:'POST',body:JSON.stringify(parsed())});message('Created successfully.');await loadRecords()}catch(e){message(e.message)}}
+async function updateRecord(){try{if(!$('recordId').value)throw new Error('Select a record first.');await request('/api/admin?table='+$('table').value+'&id='+encodeURIComponent($('recordId').value),{method:'PATCH',body:JSON.stringify(parsed())});message('Updated successfully.');await loadRecords()}catch(e){message(e.message)}}
+async function deleteRecord(){try{if(!$('recordId').value)throw new Error('Select a record first.');if(!confirm('Permanently delete this record?'))return;await request('/api/admin?table='+$('table').value+'&id='+encodeURIComponent($('recordId').value),{method:'DELETE'});$('recordId').value='';$('payload').value='';message('Deleted.');await loadRecords()}catch(e){message(e.message)}}
+$('key').value=sessionStorage.getItem('lokaeyte_admin_key')||'';
+if($('key').value)connect();
+</script></body></html>
